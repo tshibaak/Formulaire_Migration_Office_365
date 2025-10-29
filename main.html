@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulaire Excel Style Office 365</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f3f3f3;
+      padding: 40px;
+      color: #333;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2b579a;
+      margin-bottom: 30px;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 25px;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: 0 auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #2b579a;
+    }
+
+    input, select {
+      width: 94%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #2b579a;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin-top: 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1e4e8c;
+    }
+
+    #downloadBtn {
+      display: block;
+      margin: 30px auto 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 30px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+
+    th {
+      background-color: #2b579a;
+      color: white;
+      font-weight: 600;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+  <h2>Formulaire Utilisateur Migration Office 365 Orange RDC</h2>
+  <form id="machineForm">
+    <label>NOMS: <input type="text" name="noms" required></label>
+    <label>CUID: <input type="text" name="cuid" required></label>
+    <label>HOSTNAMES: <input type="text" name="hostnames" required></label>
+    <label>INSTALLER: <input type="text" name="installer" required></label>
+    <label>OS: <input type="text" name="os" required></label>
+    <label>JOIN: <input type="text" name="join" required></label>
+    <label>ACTIVER: <input type="text" name="activer" required></label>
+    <label>DIRECTION: <input type="text" name="direction" required></label>
+    <button type="submit">Ajouter</button>
+  </form>
+
+  <button id="downloadBtn">📥 Télécharger Excel</button>
+
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>NUM</th>
+        <th>NOMS</th>
+        <th>CUID</th>
+        <th>HOSTNAMES</th>
+        <th>INSTALLER</th>
+        <th>OS</th>
+        <th>JOIN</th>
+        <th>ACTIVER</th>
+        <th>DIRECTION</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Les lignes seront ajoutées ici -->
+    </tbody>
+  </table>
+
+  <script>
+    const data = [['NUM', 'NOMS', 'CUID', 'HOSTNAMES', 'INSTALLER', 'OS', 'JOIN', 'ACTIVER', 'DIRECTION']];
+    let numCounter = 1;
+    const tableBody = document.querySelector('#dataTable tbody');
+
+    document.getElementById('machineForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const form = e.target;
+
+      const rowData = [
+        numCounter++,
+        form.noms.value,
+        form.cuid.value,
+        form.hostnames.value,
+        form.installer.value,
+        form.os.value,
+        form.join.value,
+        form.activer.value,
+        form.direction.value
+      ];
+
+      data.push(rowData);
+
+      const row = document.createElement('tr');
+      row.innerHTML = rowData.map(cell => `<td>${cell}</td>`).join('');
+      tableBody.appendChild(row);
+
+      form.reset();
+      alert("✅ Données ajoutées !");
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+      const worksheet = XLSX.utils.aoa_to_sheet(data);
+      const workbook = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(workbook, worksheet, 'Machines');
+      XLSX.writeFile(workbook, 'machines.xlsx');
+    });
+  </script>
+</body>
+</html>
